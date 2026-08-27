@@ -1,11 +1,579 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <title>Illia — Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Illia — Software Engineer</title>
+<meta name="description" content="Illia's portfolio — Computer Science student and software engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     EDIT GUIDE
+     - Your name/handle: search for "Illia"
+     - About text: section id="about"
+     - Skills lists: section id="skills"
+     - Projects: section id="projects" (3 placeholder cards)
+     - Contact links: section id="contact"
+     - Theme colors: the two data-theme blocks below
+     ============================================================ */
+
+  :root {
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 6px;
+    --max-w: 880px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0B0E14;
+    --surface: #10141C;
+    --surface-raised: #151B26;
+    --border: #212836;
+    --text: #E7EAF0;
+    --muted: #8B93A6;
+    --accent: #5EEAD4;
+    --accent-dim: #2C7A6E;
+    --warm: #F2B84B;
+    --shadow: 0 0 0 rgba(0,0,0,0);
+  }
+
+  html[data-theme="light"] {
+    --bg: #F7F8FA;
+    --surface: #FFFFFF;
+    --surface-raised: #FFFFFF;
+    --border: #E2E5EA;
+    --text: #12161F;
+    --muted: #5C6470;
+    --accent: #0E8F7C;
+    --accent-dim: #BFEAE3;
+    --warm: #A9700A;
+    --shadow: 0 1px 2px rgba(20,24,32,0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-prompt {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .nav-prompt strong { color: var(--accent); font-weight: 500; }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface-raised); }
+  .nav-links a::before { content: "cd "; color: var(--accent-dim); }
+
+  #theme-toggle {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  #theme-toggle:hover { color: var(--text); border-color: var(--accent-dim); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 96px 24px 72px;
+  }
+  .terminal {
+    max-width: var(--max-w);
+    margin: 0 auto 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .terminal-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+  .terminal-bar span {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border);
+  }
+  .terminal-body {
+    padding: 20px 24px 26px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .terminal-body .line { margin: 0 0 6px; }
+  .terminal-body .out { color: var(--text); }
+  .prompt-char { color: var(--accent); }
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 16px;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: -3px;
+    animation: blink 1s step-start infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    max-width: 16ch;
+  }
+  .hero .lede {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 52ch;
+    margin: 0 0 28px;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-ghost { color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent-dim); color: var(--accent); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 24px; border-top: 1px solid var(--border); }
+  .section-inner { max-width: var(--max-w); margin: 0 auto; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .eyebrow::before { content: "~/"; color: var(--muted); }
+
+  h2.title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3.5vw, 30px);
+    margin: 0 0 24px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  /* About */
+  #about p { color: var(--muted); max-width: 62ch; margin: 0 0 14px; }
+  #about p:last-child { margin-bottom: 0; }
+  #about .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 20px;
+    margin-top: 18px;
+  }
+  #about .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .skill-card h3 {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 12px;
+    text-transform: lowercase;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--text);
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .project-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .project-card .file-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .project-card h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    margin: 0 0 8px;
+  }
+  .project-card p {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 0 0 16px;
+    flex-grow: 1;
+  }
+  .project-card .tag-row { margin-bottom: 16px; }
+  .project-links {
+    display: flex;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .project-links a { text-decoration: none; color: var(--text); border-bottom: 1px solid var(--border); }
+  .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Contact */
+  .contact-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .contact-card {
+    flex: 1 1 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-card .label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-card .value {
+    font-family: var(--font-display);
+    font-size: 16px;
+  }
+
+  footer {
+    padding: 32px 24px 48px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
 </head>
 <body>
-  <h1>Portfolio coming soon</h1>
-  <p>Check out my projects on <a href="https://github.com/illia715">GitHub</a>.</p>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="nav-prompt">guest<span style="color:var(--muted)">@</span><strong>illia</strong><span style="color:var(--muted)">:~$</span></span>
+    <nav class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme">theme: dark</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="terminal">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+      <div class="terminal-body">
+        <p class="line"><span class="prompt-char">$</span> whoami</p>
+        <p class="line out">illia — computer science student, dcu</p>
+        <p class="line"><span class="prompt-char">$</span> status<span class="cursor" aria-hidden="true"></span></p>
+      </div>
+    </div>
+    <div class="wrap" style="padding:0;">
+      <h1>Software engineering student, building things that work end‑to‑end.</h1>
+      <p class="lede">I'm Illia, a Computer Science student at Dublin City University. I like turning ideas into working software — from clean interfaces to the logic underneath — and I'm currently looking for an INTRA work placement.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="https://github.com/illia715" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-inner reveal">
+      <p class="eyebrow">about</p>
+      <h2 class="title">cat about.md</h2>
+      <p>I'm a Computer Science student at DCU with an interest in software engineering — I enjoy the full path from a rough idea to a working, well-structured product. I'm comfortable picking up new languages and tools quickly, and I like understanding systems properly rather than just getting things to run.</p>
+      <p>Outside coursework, I build small projects to learn by doing, and I'm always looking for the next thing to get properly stuck into.</p>
+      <span class="status"><span class="dot"></span> Currently seeking an INTRA software engineering placement</span>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-inner reveal">
+      <p class="eyebrow">skills</p>
+      <h2 class="title">ls -la skills/</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>languages</h3>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>web</h3>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>tools</h3>
+          <div class="tag-row">
+            <span class="tag">Git</span>
+            <span class="tag">Linux</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>currently learning</h3>
+          <div class="tag-row">
+            <span class="tag">Add topic</span>
+            <span class="tag">Add topic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-inner reveal">
+      <p class="eyebrow">projects</p>
+      <h2 class="title">ls -la projects/</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="file-label">project-one/</span>
+          <h3>Project Name</h3>
+          <p>One or two sentences on what it does and the problem it solves. Swap in a real project here.</p>
+          <div class="tag-row">
+            <span class="tag">Tech</span>
+            <span class="tag">Stack</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Code</a>
+            <a href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="file-label">project-two/</span>
+          <h3>Project Name</h3>
+          <p>One or two sentences on what it does and the problem it solves. Swap in a real project here.</p>
+          <div class="tag-row">
+            <span class="tag">Tech</span>
+            <span class="tag">Stack</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Code</a>
+            <a href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <span class="file-label">project-three/</span>
+          <h3>Project Name</h3>
+          <p>One or two sentences on what it does and the problem it solves. Swap in a real project here.</p>
+          <div class="tag-row">
+            <span class="tag">Tech</span>
+            <span class="tag">Stack</span>
+          </div>
+          <div class="project-links">
+            <a href="#" target="_blank" rel="noopener">Code</a>
+            <a href="#" target="_blank" rel="noopener">Live</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-inner reveal">
+      <p class="eyebrow">contact</p>
+      <h2 class="title">./reach_me.sh</h2>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:youremail@example.com">
+          <span class="label">email</span>
+          <span class="value">youremail@example.com</span>
+        </a>
+        <a class="contact-card" href="https://github.com/illia715" target="_blank" rel="noopener">
+          <span class="label">github</span>
+          <span class="value">illia715</span>
+        </a>
+        <a class="contact-card" href="#" target="_blank" rel="noopener">
+          <span class="label">linkedin</span>
+          <span class="value">Add your link</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  built by illia · <span id="year"></span>
+</footer>
+
+<script>
+  // Theme toggle (in-memory only — resets on reload, which is fine for a static site)
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  function updateToggleLabel() {
+    var t = root.getAttribute('data-theme');
+    toggle.textContent = 'theme: ' + t;
+  }
+  updateToggleLabel();
+  toggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    updateToggleLabel();
+  });
+
+  // Scroll reveal
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
